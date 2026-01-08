@@ -10,8 +10,8 @@ pour avoir accès à gedit par exemple.
 # pour éditer des fichier sur hpc
 * les éditer en local puis transférer par scp (winscp, etc.)
 * les éditer directement sur hpc
-** soit avec gedit si ssh -X
-** soit avec des éditeurs fonctionnant en shell comme emacs ou vi
+> * soit avec gedit si ssh -X
+> * soit avec des éditeurs fonctionnant en shell comme emacs ou vi
 
 # pour avoir la liste des calculs en cours et en attente
 squeue
@@ -23,7 +23,7 @@ ST -> status en cours du calcul soumis
 JOBID = id du calcul   --> lorsque le calcul est lancé, les sorties du calcul sont écrites dans le fichier slurm-JOBID.out
 
 # pour avoir la liste de tes calculs en cours et en attente
-squeue -u mtakouts
+* squeue -u mtakouts
 
 
 # pour lancer un calcul
@@ -32,21 +32,21 @@ squeue -u mtakouts
 
 Exemple de script de lancement
 ---------------------------------------
-#!/bin/bash                                                                                                                                                                                                                                                   
-#SBATCH -p publicgpu        # partition choisie pour le calcul                                                                                                                                                                                                                                  
-#SBATCH -N 1                                                                                                                                                                                                                                                  
-#SBATCH --exclusive                                                                                                                                                                                                                                           
-#SBATCH --gres=gpu:4                                                                                                                                                                                                                                          
-#SBATCH --constraint=gpudp                                                                                                                                                                                                                                    
-#SBATCH -t 1-00:00:00                                                                                                                                                                                                                                         
+>#!/bin/bash                                                                                                                                                                                                                                                   
+>#SBATCH -p publicgpu        # partition choisie pour le calcul                                                                                                                                                                                                                                  
+>#SBATCH -N 1                                                                                                                                                                                                                                                  
+>#SBATCH --exclusive                                                                                                                                                                                                                                           
+>#SBATCH --gres=gpu:4                                                                                                                                                                                                                                          
+>#SBATCH --constraint=gpudp                                                                                                                                                                                                                                    
+>#SBATCH -t 1-00:00:00                                                                                                                                                                                                                                         
 
-module load python             # permet de charger python
-# On active simplement l'environnement créé précédemment                                                                                                                                                                                                      
-cd
-source venv/ATOMOD_gpu/bin/activate
-cd workdir/ATOMOD
+>module load python             # permet de charger python
+>\# On active simplement l'environnement créé précédemment                                                                                                                                                                                                      
+>cd
+>source venv/ATOMOD_gpu/bin/activate
+>cd workdir/ATOMOD
 
-python Stand_Alone_ATOMOD.py   # ta commande
+>python Stand_Alone_ATOMOD.py   # ta commande
 
 -----------------------------------------------
 
@@ -55,4 +55,4 @@ python Stand_Alone_ATOMOD.py   # ta commande
 
 
 # pour annuler un calcul en cours
-scancel JOBID
+* scancel JOBID
