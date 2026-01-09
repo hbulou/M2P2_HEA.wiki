@@ -1,5 +1,6 @@
 # Créer un dépôt GitHub à partir d'un fichier local
 
+[cf](https://gemini.google.com/app/98fd6d8bb02911b3)
 
 
 ## Étape 1 : Créer le dépôt sur GitHub
@@ -40,6 +41,8 @@
 <pre>
 1. Lier le dépôt local au dépôt distant (GitHub)
    git remote add origin https://github.com/votre-pseudo/ATOMOD.git
+ou
+   git remote set-url origin git@github.com:hbulou/ATOMOD.git         # pour utliser ssh avec une clefs publique
 </pre>
 <pre>
 2. Envoyer vos fichiers vers GitHub
