@@ -1,6 +1,7 @@
 # Créer un dépôt GitHub à partir d'un fichier local
 
 
+
 ## Étape 1 : Créer le dépôt sur GitHub
 * Connectez-vous à votre compte sur [github.com](https://github.com/).
 * Cliquez sur le bouton "+" en haut à droite, puis sur "New repository".
@@ -44,3 +45,5 @@
 2. Envoyer vos fichiers vers GitHub
    git push -u origin main
 </pre>
+
+[cf](https://gemini.google.com/app/98fd6d8bb02911b3)
