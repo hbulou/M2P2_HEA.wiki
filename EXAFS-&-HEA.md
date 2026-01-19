@@ -121,14 +121,6 @@ Ceux-ci sont utiles pour la mise en place d’une analyse EXAFS sur des HEA comp
 
 ---
 
-## Pour aller plus loin / chercher d’autres systèmes
-
-Pour trouver d’autres articles plus ciblés (par exemple HEA *spécifiques* ou contextes catalyse vs structure mécanique), tu peux combiner des mots-clés comme :
-
-* `("extended x-ray absorption fine structure" OR EXAFS) AND "high-entropy alloy"`
-* `EXAFS AND "Cantor alloy"`
-* `EXAFS AND MoNbTaW` ou `EXAFS AND refractory high entropy alloy`
-* `EXAFS AND "complex concentrated alloy"`
 
 
 [1]: https://www.mdpi.com/1099-4300/18/9/321?utm_source=chatgpt.com "Lattice Distortions in the FeCoNiCrMn High Entropy Alloy ..."
