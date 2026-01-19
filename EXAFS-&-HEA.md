@@ -223,10 +223,7 @@ Le chapitre de **Kuzmin, “X-ray absorption spectroscopy in high-entropy materi
 
 ---
 
-Si tu veux, je peux t’aider à partir d’un de ces papiers pour :
 
-* reproduire un input FEFF typique pour CrMnFeCoNi ou Al₀.₃CrFeCoNi (choix du cluster, S₀², chemins, etc.), ou
-* réfléchir à comment coupler tes simulations atomistiques (DFT, MC, MD) avec FEFF pour comparer directement à tes propres EXAFS.
 
 [1]: https://opus4.kobv.de/opus4-bam/files/59768/Anomalies%20CrMnFeCoNi%20high%20entropy%20alloy.pdf?utm_source=chatgpt.com "Anomalies CrMnFeCoNi high entropy alloy. ..."
 [2]: https://www.jstage.jst.go.jp/article/matertrans/64/9/64_MT-M2023043/_html/-char/en?utm_source=chatgpt.com "Local Atomic Displacements and Sign of the Structural ..."
