@@ -134,3 +134,104 @@ Ceux-ci sont utiles pour la mise en place d’une analyse EXAFS sur des HEA comp
 [9]: https://www.sciencedirect.com/science/article/abs/pii/B9780443221422000065?utm_source=chatgpt.com "X-ray absorption spectroscopy in high-entropy material ..."
 [10]: https://www.sciencedirect.com/science/article/pii/S2590238523004666?utm_source=chatgpt.com "Why is EXAFS for complex concentrated alloys so hard? ..."
 [11]: https://opus4.kobv.de/opus4-bam/frontdoor/index/index/docId/54015?utm_source=chatgpt.com "Extended X-Ray absorption fine structure (exafs) to study ..."
+
+# FEFF pour simuler les spectres EXAFS d'alliages métalliques à haute entropie
+
+
+### 1. AlₓCrFeCoNi (HEA fcc & bcc) – FEFF8.50L + RMC
+
+**A. Smekhova et al., “Al-driven peculiarities of local coordination and magnetic properties of fcc- and bcc-structured Alₓ-CrFeCoNi high-entropy alloys”, Nano Research, 2021.** 
+
+* Alliages métalliques Al₀.₃CrFeCoNi (fcc) et Al₃CrFeCoNi (bcc).
+* EXAFS multi-bords Cr, Fe, Co, Ni.
+* Les spectres EXAFS “configuration-averaged” sont calculés à chaque itération RMC avec le code **FEFF8.50L**, incluent les chemins de diffusion multiple jusqu’au 4ᵉ ordre, S₀² calculé par FEFF, etc. (description très détaillée de la mise en œuvre de FEFF).
+
+---
+
+### 2. CrMnFeCoNi (alliage de Cantor massif) – FEFF8.50L + RMC
+
+**A. Smekhova et al., “Inner relaxations in equiatomic single-phase high-entropy Cantor alloy”, J. Alloys Compd. 920 (2022) 165999.** 
+
+* CrMnFeCoNi massif, fcc.
+* EXAFS aux bords K de Cr, Mn, Fe, Co, Ni, couplé à RMC.
+* Les spectres EXAFS à chaque pas RMC sont calculés **ab initio avec FEFF8.50L** (réel espace, MS jusqu’au 4ᵉ ordre, potentiel muffin-tin, S₀² donné par FEFF). C’est un bon modèle “propre” pour l’usage de FEFF sur un HEA métallique.
+
+---
+
+### 3. CrMnFeCoNi monocristallin – anomalies structurales, FEFF8.50L
+
+**A. Smekhova et al., “Anomalies in single crystalline equiatomic CrMnFeCoNi high-entropy alloy as a function of annealing temperature” (préprint/2024).** ([[Opus4](https://opus4.kobv.de/opus4-bam/files/59768/Anomalies%20CrMnFeCoNi%20high%20entropy%20alloy.pdf?utm_source=chatgpt.com)][1])
+
+* Étude CrMnFeCoNi monocristallin en fonction du recuit.
+* EXAFS multi-bords, analyse RMC.
+* Là aussi, les spectres EXAFS sont calculés par **FEFF8.50L** sur des supercellules RMC (même philosophie que les deux papiers précédents).
+
+---
+
+### 4. CrCoNi (MEA) et CrMnFeCoNi (HEA) – FEFF-6 + Artemis
+
+**Y. Ikeda et al., “Local Atomic Displacements and Sign of the Structural Order Parameter in CrCoNi and CrMnFeCoNi Alloys”, Materials Transactions 64 (2023) 1513–1521.** ([[J-STAGE](https://www.jstage.jst.go.jp/article/matertrans/64/9/64_MT-M2023043/_html/-char/en?utm_source=chatgpt.com)][2])
+
+* Alliages métalliques CrCoNi (MEA) et CrMnFeCoNi (HEA).
+* EXAFS pour étudier les MSRD / distorsions locales.
+* Les contributions de diffusion de retour et déphasages sont calculées avec **FEFF-6 via Artemis** (cluster fcc, ~176 atomes, chemins jusqu’à ~0,6 nm).
+
+---
+
+### 5. Alloys CoCrFeNi-base avec W – FEFF8 pour les références
+
+**T. Wu et al., “Effects of W Alloying on the Lattice Distortion and Wear Properties of CoCrFeNi High-Entropy Alloys”, Tribology International 159 (2021) 106944.** ([[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8470387/?utm_source=chatgpt.com)][3])
+
+* Alliages CoCrFeNi et CoCrFeNiWᵧ (HEA/CCA métalliques).
+* EXAFS aux bords K des éléments de base.
+* Les spectres de référence K-edge sont calculés à partir des structures cristallines correspondantes à l’aide de **FEFF8**, puis utilisés dans le fitting EXAFS.
+
+---
+
+### 6. CoCrFeNi HEA catalytique – FEFF pour le fitting EXAFS
+
+**F. McKay et al., “CoCrFeNi High-Entropy Alloy as an Enhanced Hydrogen Evolution Catalyst in an Acidic Solution”, J. Phys. Chem. C 125 (2021) 17002–17012.** ([[ACS Publications](https://pubs.acs.org/doi/10.1021/acs.jpcc.1c03646?utm_source=chatgpt.com)][4])
+
+* Nanoparticules / surfaces de CoCrFeNi (HEA métallique) comme catalyseur HER.
+* XANES + EXAFS pour sonder la structure locale des sites actifs.
+* **FEFF** est utilisé pour calculer les fonctions d’amplitude / phase et/ou les spectres modèles dans le cadre d’Artemis/HEPHAESTUS, qui servent de base au fit des données EXAFS.
+
+---
+
+### 7. Alliages complexes (HEA/CCA) – EXAFS ajustée avec FEFF8
+
+**A. Fantin et al., “How Atomic Bonding Plays the Hardness Behavior in Compositionally Complex Alloys”, Small Science 4 (2024) 2300225.** ([[Wiley Online Library](https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202300225?utm_source=chatgpt.com)][5])
+
+* Alliage métalliques compositionnellement complexes (type HEA/CCA, incluant des systèmes réfractaires).
+* Les auteurs mentionnent que les spectres EXAFS sont **ajustés avec le code FEFF8** pour extraire les longueurs de liaison et désordre local, qu’ils relient ensuite à la dureté.
+
+---
+
+### 8. HEA / intermétalliques haute entropie sur CeO₂ – FEFF8.3 pour la catalyse
+
+**F. Xing et al., “High-entropy intermetallics on ceria as efficient catalysts for CO oxidation”, Nature Communications 13 (2022) 5455.** ([[Nature](https://www.nature.com/articles/s41467-022-32842-8?utm_source=chatgpt.com)][6])
+
+* Systèmes intermétalliques haute entropie (multi-métalliques) dispersés sur CeO₂.
+* EXAFS (K-edges) pour déterminer la structure locale des sites métalliques.
+* Les amplitudes et déphasages sont calculés avec **FEFF8.3** et utilisés dans Athena/Artemis pour le fitting.
+
+---
+
+### Pour la méthodo générale
+
+Le chapitre de **Kuzmin, “X-ray absorption spectroscopy in high-entropy material research” (2024)** discute explicitement de l’usage de FEFF (et GNXAS) pour simuler les EXAFS/XANES dans les HEA, et cite plusieurs des travaux ci-dessus. ([[arXiv](https://arxiv.org/html/2411.05944v1?utm_source=chatgpt.com)][7])
+
+---
+
+Si tu veux, je peux t’aider à partir d’un de ces papiers pour :
+
+* reproduire un input FEFF typique pour CrMnFeCoNi ou Al₀.₃CrFeCoNi (choix du cluster, S₀², chemins, etc.), ou
+* réfléchir à comment coupler tes simulations atomistiques (DFT, MC, MD) avec FEFF pour comparer directement à tes propres EXAFS.
+
+[1]: https://opus4.kobv.de/opus4-bam/files/59768/Anomalies%20CrMnFeCoNi%20high%20entropy%20alloy.pdf?utm_source=chatgpt.com "Anomalies CrMnFeCoNi high entropy alloy. ..."
+[2]: https://www.jstage.jst.go.jp/article/matertrans/64/9/64_MT-M2023043/_html/-char/en?utm_source=chatgpt.com "Local Atomic Displacements and Sign of the Structural ..."
+[3]: https://pmc.ncbi.nlm.nih.gov/articles/PMC8470387/?utm_source=chatgpt.com "Effects of W Alloying on the Lattice Distortion and Wear ..."
+[4]: https://pubs.acs.org/doi/10.1021/acs.jpcc.1c03646?utm_source=chatgpt.com "CoCrFeNi High-Entropy Alloy as an Enhanced Hydrogen ..."
+[5]: https://onlinelibrary.wiley.com/doi/full/10.1002/smsc.202300225?utm_source=chatgpt.com "How Atomic Bonding Plays the Hardness Behavior in ..."
+[6]: https://www.nature.com/articles/s41467-022-32842-8?utm_source=chatgpt.com "High-entropy intermetallics on ceria as efficient catalysts for ..."
+[7]: https://arxiv.org/html/2411.05944v1?utm_source=chatgpt.com "A. Kuzmin, X-ray absorption spectroscopy in high-entropy ..."
