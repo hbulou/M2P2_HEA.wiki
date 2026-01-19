@@ -1,3 +1,70 @@
+
+
+
+
+# Qu'est ce que FEFF
+
+[FEFF](https://feff.phys.washington.edu/feffproject-feff.html) est un **code scientifique** très utilisé en physique de la matière condensée, chimie et science des matériaux pour simuler les **spectres d’absorption des rayons X** et d’autres propriétés électroniques locales.
+
+### ✅ **En bref**
+
+**FEFF** est un logiciel ab initio basé sur la théorie des multiples diffusions qui permet de calculer :
+
+* **EXAFS** (*Extended X-ray Absorption Fine Structure*)
+* **XANES** (*X-ray Absorption Near Edge Structure*)
+* **ELNES** (structure fine dans les pertes d’énergie électroniques)
+* **Spectres X-ray emission / X-ray scattering**
+* **Densité d’états locale (LDOS)**
+* **Fonctions de Green locales**
+
+Il est largement utilisé en combinaison avec des expériences synchrotron (ligne EXAFS/XANES) pour interpréter la structure locale autour d’un atome absorbeur.
+
+---
+
+### 🔧 **Comment fonctionne FEFF ?**
+
+* FEFF modélise la structure locale autour d'un atome (coordination, distances, disorder…).
+* Il calcule comment un photoélectron interagit avec les atomes voisins via **diffusion multiple**.
+* Le spectre EXAFS/XANES est ensuite reconstruit à partir de ces trajectoires de diffusion.
+
+---
+
+### 📌 **Principales entrées**
+
+FEFF est basé sur un fichier de paramétrage `feff.inp` contenant des informations au sujet de:
+
+* l’atome absorbeur (ex : Cu K-edge)
+* les positions atomiques autour (coordonnées)
+* le type de spectre souhaité (`EXAFS`, `XANES`, etc.)
+
+---
+
+### 📌 **Sorties**
+
+FEFF génère :
+
+* `chi(k)` (oscillations EXAFS)
+* spectres XANES
+* facteurs de diffusion
+* distances effectives, amplitudes et phases
+* contributions de chemins de diffusion individuels
+
+---
+
+### 🎯 **À quoi ça sert ?**
+
+FEFF est essentiel pour :
+
+* déterminer la **structure locale** dans des matériaux amorphes ou nanostructurés
+* analyser les spectres synchrotron
+* simuler EXAFS avant expérimentation
+* assister l’interprétation des cartes XANES / images XAFS microscopiques
+
+
+
+
+
+
 # Exécution de **FEFF** 
 
 
@@ -26,16 +93,32 @@ Selon votre système d'exploitation (Linux, macOS ou Windows), la procédure est
 
 FEFF ne s'exécute pas d'un seul bloc ; il passe par plusieurs modules successifs. Si vous lancez l'exécutable principal, il appelle généralement ces modules dans l'ordre :
 
-| Module | Rôle |
-| --- | --- |
-| **rdinput** | Lit le fichier `feff.inp` et vérifie les erreurs. |
-| **pot** | Calcule les potentiels de diffusion des atomes. |
-| **xsph** | Calcule les déphasages (phase shifts). |
-| **fms** | (Optionnel) Diffusion multiple complète pour le XANES. |
-| **path** | Calcule les chemins de diffusion des électrons. |
-| **genfmt** | Calcule les paramètres de diffusion pour chaque chemin. |
-| **ff2x** | Combine tout pour générer le spectre final (`chi.dat` ou `xmu.dat`). |
+| Module       | Rôle                                                 |
+| ---          | ---                                                  |
+| **rdinp**    | **ReadDINP** Lit le fichier `feff.inp` et vérifie les erreurs.  Divers fichiers d'entrée intermédiaires sont écrits |
+| **atomic**   | Les potentiels de recouvrement atomique (Mattheiss) sont calculés. |
+| **dmdw**     | **Dynamical Matrix to Debye-Waller** - Les facteurs de Debye-Waller ab initio sont calculés si la matrice dynamique est fournie.|
+| **pot**      | Calcule les potentiels de diffusion des atomes. Les potentiels de diffusion sont calculés de manière auto-cohérente à l'aide d'une boucle SCF automatisée. Les énergies absolues sont estimées. |
+| **opconsat** | Certaines données intermédiaires sont écrites dans un fichier. |
+| **screen**   | L'[écrantage RPA](https://github.com/hbulou/M2P2_HEA/wiki/L'%C3%A9crantage-RPA-(Random-Phase-Approximation)) est utilisé pour calculer le potentiel du trou central.|
+| **xsph**     | **Cross-Section and PHase** - Calcule les déphasages (phase shifts). Les déphasages de diffusion, les éléments de matrice dipolaire et la section efficace des rayons X sont calculés.|
+| **fms**      | **Full Multiple Scattering** (Optionnel) Diffusion multiple complète pour le XANES. Des calculs complets de diffusion multiple XANES/ELNES sont effectués pour obtenir la fonction de Green complète pour une taille de cluster spécifiée.|
+| **mkgtr**    | Les éléments pertinents de la fonction de Green du FMS sont tracés et multipliés par les éléments de la matrice. |
+| **path**     | Calcule les chemins de diffusion des électrons. Les principaux chemins de diffusion multiple pour le cluster sont énumérés. |
+| **genfmt**   | ** general-path F-matrix calculation** - Les amplitudes de diffusion effectives $f_{eff}$ et les autres paramètres XAFS sont calculés pour chaque chemin de diffusion. Calcule les paramètres de diffusion pour chaque chemin. |
+| **ff2x**     | **scattering amplitude to χ** Combine tout pour générer le spectre final (`chi.dat` ou `xmu.dat`). Les paramètres XAFS d'un ou plusieurs trajets sont combinés pour calculer un spectre XAFS ou XANES total.|
+| **sfconv**   | Les fichiers de sortie XAS réguliers (par exemple « xmu.dat ») sont convolués avec une fonction spectrale à plusieurs corps pour inclure les effets à plusieurs corps. |
+| **compton**  | Le spectre Compton est calculé. |
+| **eels**     | Le spectre de perte d'énergie des électrons est calculé. |
+| **ldos**     | La densité d'états projetée sur le moment angulaire est calculée. |
 
+
+<img width="463" height="456" alt="image" src="https://github.com/user-attachments/assets/b13cafdd-bac6-46ba-8645-f9b5d15cfdcd" />
+Organigramme fonctionnel du programme FEFF
+
+
+<img width="548" height="483" alt="image" src="https://github.com/user-attachments/assets/30628269-9ed8-4f24-9a5c-73b339306e5f" />
+Organigramme du programme FEFF présentant tous les sous-modules ainsi que certains des fichiers d'entrée et de sortie les plus importants. De nombreux autres fichiers sont produits par le programme FEFF en fonction du type de spectre et des options sélectionnées.
 ---
 
 ## 4. Alternatives à FEFF
