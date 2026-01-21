@@ -1,3 +1,11 @@
+# Table des matières
+
+[Créer un dépôt GitHub à partir d'un fichier local](#creer-un-depot-github-a-partir-d-un-fichier-local)
+
+[Ajouter un fichier à un dépôt](#ajouter-un-fichier-a-un-depot)
+
+[Guide](#guide)
+
 # Créer un dépôt GitHub à partir d'un fichier local
 
 [cf](https://gemini.google.com/app/98fd6d8bb02911b3)
@@ -83,6 +91,40 @@ git push : Vous envoyez le tout sur les serveurs de GitHub.
    git status
 </PRE>
 
+----------------------------------------------------------------------------------
+# Guide
+[référence](#2)
 
+## Commandes à utiliser tous les jours
 
-[cf](https://gemini.google.com/app/98fd6d8bb02911b3)
+<pre>
+git status            # Où en suis-je ? Qu'est-ce qui a changé ?
+git add .             # Ajouter toutes les modifications à l'index 
+git commit -m "msg"   # Enregistrer cet instantané
+git push              # L'envoyer sur le cloud
+git pull              # Récupérer les modifications des autres
+</pre>
+
+## Les commandes « Oh mince » (quand on fait une bêtise)
+
+<pre>
+git reset --hard     # Solution radicale : tout annuler
+git revert <commit>  # Annuler poliment (conserve l'historique)
+git stash            # Masquer temporairement les modifications
+git stash pop        # Restaurer les modifications
+</pre>
+
+## Maîtrise des branches (Utilisation des fonctionnalités) :
+
+<pre>
+git branch       # Lister les branches 
+git checkout -b  # Créer une nouvelle branche 
+git merge        # Fusionner les branches 
+git rebase       # Rendre l'historique plus clair (dangereux, mais amusant )
+</pre>
+----------------------------------------------------------------------------------
+# Bibliographie
+[1] [Gemini](https://gemini.google.com/app/98fd6d8bb02911b3)
+
+<a id="2"></a>[2] [Git Confused Me for Years Until I Found This Simple Guide, The Unwritten Algorithm, 2025](https://medium.com/lets-code-future/git-confused-me-for-years-until-i-found-this-simple-guide-a45223bebb40)
+
