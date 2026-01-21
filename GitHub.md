@@ -6,6 +6,10 @@
 
 [Guide](#guide)
 
+[Les erreurs à éviter](#les-erreurs-a-eviter)
+
+[Conclusion](#conclusion)
+
 # Créer un dépôt GitHub à partir d'un fichier local
 
 [cf](https://gemini.google.com/app/98fd6d8bb02911b3)
@@ -122,6 +126,129 @@ git checkout -b  # Créer une nouvelle branche
 git merge        # Fusionner les branches 
 git rebase       # Rendre l'historique plus clair (dangereux, mais amusant )
 </pre>
+
+## Les fonctionnalités avancées
+
+<pre>
+git log --oneline    # Nettoyer l'historique des commits
+git diff             # Qu'est-ce qui a changé ?
+git blame            # Qui a cassé ça ? (généralement moi)
+git cherry-pick      # Voler des commits spécifiques
+</pre>
+
+## « Je me suis engagé dans la mauvaise branche »
+
+<pre>
+# Pas de souci, déplacez simplement le commit :
+ git reset HEAD~ 1              # Annuler le dernier commit (conserver les modifications)
+ git checkout branche-correcte  # Changer de branche 
+ git add .                      # Ajouter à nouveau les paramètres 
+ git commit -m "message"        # Commit sur la bonne branche
+ </pre>
+ 
+## « Je dois annuler ma dernière validation »
+
+<pre>
+# Réinitialisation logicielle (conserver les modifications)
+ git reset --soft HEAD~ 1
+</pre>
+<pre>
+# Réinitialisation forcée (supprimez tout, attention) 
+git reset --hard HEAD~1
+</pre>
+
+## « J’ai poussé quelque chose que je n’aurais pas dû »
+<pre>
+# Si personne n'a encore effectué de pull request,
+ git reset --hard HEAD~ 1
+ git push --force   # À utiliser avec une extrême prudence
+</pre>
+<pre
+># Si d'autres ont déjà effectué une extraction (meilleure option) 
+git revert HEAD 
+git push # Ceci crée un nouveau commit qui annule les modifications
+</pre>
+## « Tout est cassé, je veux juste recommencer à zéro. »
+<pre>
+# Solution radicale :
+ git fetch origin 
+git reset --hard origin/main 
+# Vos modifications locales sont perdues, vous revenez à l'état distant
+</pre>
+----------------------------------------------------------------------------------
+# Les erreurs à éviter
+## Erreur n° 1 : Ne pas s’engager suffisamment
+Avant, je travaillais pendant des heures, j'apportais 50 modifications, puis je validais tout d'un coup avec un message du genre « problème résolu ».
+
+C'est absurde. Il faut faire des petits changements, mais souvent. Si quelque chose ne fonctionne pas, il faut savoir exactement quel changement en est la cause.
+
+Bons commits :
+* « Ajouter l’authentification utilisateur »
+* « Correction d’un pointeur nul dans le gestionnaire de connexion »
+* « Mise à jour de la validation du point de terminaison de l'API »
+
+Mauvais commits :
+* « mises à jour »
+* « Correction de quelques bugs »
+* « asdfasdf » (on est tous passés par là)
+
+## Erreur n° 2 : Avoir peur des branches
+Les brnaches sont gratuites. Elles sont légères. Elles sont là pour vous aider.
+
+* Branche principale = code de production (ne pas modifier) 
+* ​​Branche de fonctionnalités = votre terrain de jeu (modifiez ce que vous voulez)
+
+Arrêtez de travailler directement sur la branche principale. Arrêtez tout simplement. Créez une branche, effectuez vos modifications, puis fusionnez-la une fois qu'elle est prête.
+
+## Erreur n° 3 : Ne pas utiliser .gitignore
+Si j'avais un euro à chaque fois que quelqu'un a partagé son dossier `__py_cache__`, ses clés API ou ses fichiers `*~`, j'écrirais ceci depuis une plage de Bali.
+
+Créez un fichier `.gitignore`. Ajoutez-y les éléments qui ne devraient pas être versionnés. Vous vous épargnerez ainsi bien des ennuis.
+
+## Erreur n° 4 : Conflits de fusion = Mode panique
+Les conflits de fusion ne sont pas des urgences. Git vous dit simplement : « Vous et votre coéquipier avez modifié la même ligne. Quelle version souhaitez-vous ? »
+
+Ouvrez le fichier, examinez les marqueurs, sélectionnez le code souhaité, supprimez les marqueurs, validez. Terminé.
+
+
+----------------------------------------------------------------------------------
+# Exemples de flux GitHub
+
+## Projet solo
+<pre>
+git add .
+git commit -m "what I did"
+git push
+</pre>
+
+## Le flux simple pour plusieurs développeurs
+
+1. Récupérer les dernières modifications : `git pull origin main`
+2. Créer une branche de fonctionnalité : `git checkout -b feature/awesome-thing`
+3. Apportez vos modifications
+4. Engagez-vous fréquemment : `git commit -m "clear message"`
+5. Poussez votre branche : `git push origin feature/awesome-thing`
+6. Demande de fusion ouverte
+7. Faire examiner, fusionner, supprimer la branche
+
+Voilà. Pas de stratégies de branchement complexes. Pas de processus de publication en 15 étapes. Juste : branche, code, commit, merge, et on recommence.
+
+----------------------------------------------------------------------------------
+# Conclusion
+
+* Répertoire de travail = Votre niveau de jeu actuel
+* Zone de préparation = Articles de votre panier
+* Répertoire = Vos jeux sauvegardés
+* À distance = Sauvegarde dans le cloud
+
+Lorsque vous utilisez `git add`  &rArr; vous ajoutez des articles à votre panier. 
+
+Lorsque vous utilisez ` git commit` &rArr; vous sauvegardez la partie. 
+
+Lorsque vous utilisez `git push` &rArr; vous effectuez une sauvegarde sur le cloud. 
+
+Lorsque vous utilisez `git git pull` &rArr; vous téléchargez la sauvegarde d'un autre joueur.
+
 ----------------------------------------------------------------------------------
 # Bibliographie
 [1] [Gemini](https://gemini.google.com/app/98fd6d8bb02911b3)
