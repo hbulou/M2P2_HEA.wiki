@@ -6,7 +6,7 @@
 
 [Ajouter un fichier à un dépôt](#ajouter-un-fichier-a-un-depot)
 
-[# Supprimer un fichier d'un dépôt](#Supprimer-un-fichier-d-un-depot)
+[Supprimer un fichier d'un dépôt](#supprimer-un-fichier-d-un-depot)
 
 [Connection par clef ssh](#Connection-par-clef-ssh)
 
