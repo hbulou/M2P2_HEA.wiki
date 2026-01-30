@@ -98,6 +98,63 @@ git push : Vous envoyez le tout sur les serveurs de GitHub.
 </PRE>
 
 ----------------------------------------------------------------------------------
+# Connection par clef ssh
+
+C'est un excellent choix. La clé SSH est la méthode la plus fiable : une fois configurée, vous n'aurez plus jamais de mot de passe ou de token à saisir pour ce PC.
+
+Voici les 3 étapes pour configurer cela sur votre machine Linux :
+
+### 1. Générer la paire de clés SSH
+
+Ouvrez votre terminal et tapez la commande suivante (en remplaçant par votre email GitHub) :
+
+```bash
+ssh-keygen -t ed25519 -C "votre-email@exemple.com"
+
+```
+
+* Appuyez sur **Entrée** pour tout laisser par défaut (ne mettez pas de "passphrase" si vous voulez une connexion automatique sans rien taper).
+
+### 2. Ajouter la clé à votre compte GitHub
+
+Il faut maintenant donner la "clé publique" à GitHub pour qu'il reconnaisse votre ordinateur.
+
+1. Affichez le contenu de votre clé publique :
+```bash
+cat ~/.ssh/id_ed25519.pub
+
+```
+
+
+2. **Copiez tout le texte** qui s'affiche (il commence par `ssh-ed25519...`).
+3. Allez sur GitHub.com -> **Settings** -> **SSH and GPG keys**.
+4. Cliquez sur **New SSH key**, donnez-lui un nom (ex: "PC-Herve-Cal") et collez votre texte dans la case **Key**.
+
+### 3. Modifier votre dépôt pour utiliser le SSH
+
+Actuellement, votre dépôt local essaie de se connecter via `HTTPS` (d'où la demande de mot de passe). Il faut lui dire de passer par `SSH`.
+
+Dans votre dossier `/home/bulou/.../ATOMOD`, tapez :
+
+```bash
+# On change l'URL de HTTPS vers SSH
+git remote set-url origin git@github.com:hbulou/ATOMOD.git
+
+# On tente l'envoi
+git push -u origin main
+
+```
+
+---
+
+### Pourquoi c'est mieux ?
+
+Désormais, la communication entre votre PC et GitHub se fait par un échange de clés chiffrées. C'est transparent et plus sécurisé que de manipuler des tokens.
+
+**Une dernière chose importante :**
+Puisque vous travaillez dans un dossier synchronisé avec **ownCloud**, attention à ne pas copier votre dossier `.ssh` (caché dans votre home) sur le cloud, car il contient votre clé *privée*. Gardez toujours vos clés SSH uniquement sur la machine physique.
+
+----------------------------------------------------------------------------------
 # Guide
 [référence](#2)
 
