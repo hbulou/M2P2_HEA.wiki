@@ -6,6 +6,8 @@
 
 [Ajouter un fichier à un dépôt](#ajouter-un-fichier-a-un-depot)
 
+[Connection par clef ssh](#Connection-par-clef-ssh)
+
 [Guide](#guide)
 
 [Les erreurs à éviter](#les-erreurs-a-eviter)
