@@ -26,7 +26,7 @@ C’est une approche de type *split-operator* appliquée à l’équation de Sch
 
 ## 3. Algorithme multislice
 
-On considère l’onde électronique (\psi(x,y,z)).
+On considère l’onde électronique ($\psi(x,y,z)$).
 
 ### Étape 1 – Découpage du cristal
 
