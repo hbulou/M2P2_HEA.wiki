@@ -1,4 +1,4 @@
-Bien sûr ! La **méthode multislice** est la technique numérique de référence pour simuler la propagation d’une onde d’électrons à travers un échantillon dans la microscopie électronique en transmission (MET/TEM, ou STEM). Elle est largement utilisée pour générer des images et des motifs de diffraction réalistes. Voici une description détaillée :
+La **méthode multislice** est la technique numérique de référence pour simuler la propagation d’une onde d’électrons à travers un échantillon dans la microscopie électronique en transmission (MET/TEM, ou STEM). Elle est largement utilisée pour générer des images et des motifs de diffraction réalistes. Voici une description détaillée :
 
 ---
 
