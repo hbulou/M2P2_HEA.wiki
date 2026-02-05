@@ -8,7 +8,7 @@ Un électron à haute énergie (100–300 keV typiquement) interagit fortement a
 
 * **L’onde électronique incidente** comme une onde plane ou focalisée (en STEM, sonde de type Gaussienne/Airy).
 * **L’échantillon** comme une série de couches minces ("tranches" ou *slices*) dans la direction de propagation du faisceau (axe (z)).
-* La propagation se fait **slice par slice** : on calcule d’abord comment l’onde est modifiée par l’interaction avec une tranche d’épaisseur (\Delta z), puis comment elle se propage librement jusqu’à la tranche suivante, et ainsi de suite.
+* La propagation se fait **slice par slice** : on calcule d’abord comment l’onde est modifiée par l’interaction avec une tranche d’épaisseur ($\Delta z$), puis comment elle se propage librement jusqu’à la tranche suivante, et ainsi de suite.
 
 C’est une approche de type *split-operator* appliquée à l’équation de Schrödinger paraxiale.
 
