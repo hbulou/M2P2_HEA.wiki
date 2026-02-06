@@ -2,13 +2,17 @@
 
 # Connection à hpc  
 dans une shell taper 
-ssh hpc-login.u-strasbg.fr
+```bash
+ssh mtakouts@hpc-login.u-strasbg.fr
+```
 ou 
-ssh -X hpc-login.u-strasbg.fr 
+```bash
+ssh -X mtakouts@hpc-login.u-strasbg.fr 
+```
 pour avoir accès à gedit par exemple.
 
-# pour éditer des fichier sur hpc
-* les éditer en local puis transférer par scp (winscp, etc.)
+# pour éditer des fichiers sur hpc
+* les éditer en local puis transférer par scp (winscp, filezilla, etc.)
 * les éditer directement sur hpc
 > * soit avec gedit si ssh -X
 > * soit avec des éditeurs fonctionnant en shell comme emacs ou vi
@@ -32,27 +36,50 @@ JOBID = id du calcul   --> lorsque le calcul est lancé, les sorties du calcul s
 
 Exemple de script de lancement
 ---------------------------------------
->#!/bin/bash                                                                                                                                                                                                                                                   
->#SBATCH -p publicgpu        # partition choisie pour le calcul                                                                                                                                                                                                                                  
->#SBATCH -N 1                                                                                                                                                                                                                                                  
->#SBATCH --exclusive                                                                                                                                                                                                                                           
->#SBATCH --gres=gpu:4                                                                                                                                                                                                                                          
->#SBATCH --constraint=gpudp                                                                                                                                                                                                                                    
->#SBATCH -t 1-00:00:00                                                                                                                                                                                                                                         
+```bash
+#!/bin/bash
+#SBATCH -p publicgpu
+#SBATCH -N 1
+#SBATCH --exclusive
+#SBATCH --gres=gpu:4
+#SBATCH --constraint=gpudp
+#SBATCH -t 1-00:00:00
 
->module load python             # permet de charger python
->\# On active simplement l'environnement créé précédemment                                                                                                                                                                                                      
->cd
->source venv/ATOMOD_gpu/bin/activate
->cd workdir/ATOMOD
+module load python
 
->python Stand_Alone_ATOMOD.py   # ta commande
+# On active simplement l'environnement créé précédemment
+cd
+source venv/ATOMOD_gpu/bin/activate
+cd workdir/ATOMOD
+
+echo "Environnement chargé : $VIRTUAL_ENV"
+
+# Force TF à ne pas tester tous les algos (évite le crash 5003)
+export TF_CUDNN_USE_AUTOTUNE=0
+
+# Gestion dynamique de la mémoire (évite les conflits d'allocation)
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+python Stand_Alone_ATOMOD_CORRECTED.py
+```
 
 -----------------------------------------------
-
-* sbatch --job-name "nom du calcul" script.sh  
-
+Ensuite, pour la soumission d'u job
+```bash
+sbatch --job-name "nom du calcul" script.sh  
+```
 
 
 # pour annuler un calcul en cours
 * scancel JOBID
+
+# pour créer un environnement python
+```bash
+cd
+module load python
+python3 -m venv ATOMOD_gpu   # création de l'environnement - répertoire /home2020/home/ipcms/bulou/venv/ATOMOD_gpu
+source venv/ATOMOD_gpu/bin/activate  # activation de l'environnement
+pip install --upgrade pip 
+pip install "tensorflow[and-cuda]==2.17.0"
+pip install "numpy<2.0"
+pip install opencv-python
+```
