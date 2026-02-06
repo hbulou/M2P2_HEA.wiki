@@ -27,14 +27,15 @@ ST -> status en cours du calcul soumis
 JOBID = id du calcul   --> lorsque le calcul est lancé, les sorties du calcul sont écrites dans le fichier slurm-JOBID.out
 
 # pour avoir la liste de tes calculs en cours et en attente
-* squeue -u mtakouts
-
+```bash
+squeue -u mtakouts
+```
 
 # pour lancer un calcul
 * se placer dans le répertoire où il y a ton script python 
 * créer le script de lancement (script.sh)
 
-Exemple de script de lancement
+Exemple de script de lancement (script.sh)
 ---------------------------------------
 ```bash
 #!/bin/bash
@@ -70,7 +71,9 @@ sbatch --job-name "nom du calcul" script.sh
 
 
 # pour annuler un calcul en cours
-* scancel JOBID
+```bash
+scancel JOBID
+```
 
 # pour créer un environnement python
 ```bash
