@@ -2,6 +2,8 @@
 
 [source](https://gemini.google.com/app/98fd6d8bb02911b3)
 
+[Récupérer un dépôt](https://github.com/hbulou/M2P2_HEA/wiki/R%C3%A9cup%C3%A9rer-un-d%C3%A9p%C3%B4t)
+
 [Créer un dépôt GitHub à partir d'un fichier local](#creer-un-depot-github-a-partir-d-un-fichier-local)
 
 [Ajouter un fichier à un dépôt](#ajouter-un-fichier-a-un-depot)
