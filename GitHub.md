@@ -88,7 +88,7 @@ git push : Vous envoyez le tout sur les serveurs de GitHub.
 
 ----------------------------------------------------------------------------------
 
-# Supprimer un fichier d'un dépôt
+
 
 Pour supprimer un fichier d'un dépôt GitHub, il y a deux situations possibles : soit vous voulez le supprimer **partout** (localement et sur GitHub), soit vous voulez le supprimer **uniquement sur GitHub** tout en le gardant sur votre ordinateur.
 
