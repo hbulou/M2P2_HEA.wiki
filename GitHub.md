@@ -1,22 +1,5 @@
-# Table des matières
-
-[source](https://gemini.google.com/app/98fd6d8bb02911b3)
 
 [Récupérer un dépôt](https://github.com/hbulou/M2P2_HEA/wiki/R%C3%A9cup%C3%A9rer-un-d%C3%A9p%C3%B4t)
-
-[Créer un dépôt GitHub à partir d'un fichier local](#creer-un-depot-github-a-partir-d-un-fichier-local)
-
-[Ajouter un fichier à un dépôt](#ajouter-un-fichier-a-un-depot)
-
-[Supprimer un fichier d'un dépôt](#supprimer-un-fichier-d-un-depot)
-
-[Connection par clef ssh](#Connection-par-clef-ssh)
-
-[Guide](#guide)
-
-[Les erreurs à éviter](#les-erreurs-a-eviter)
-
-[Conclusion](#conclusion)
 
 # Créer un dépôt GitHub à partir d'un fichier local
 
